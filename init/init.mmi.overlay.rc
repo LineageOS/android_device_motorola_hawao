@@ -11,6 +11,11 @@ on fs
 
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules adapter_class mmi_relay touchscreen_mmi focaltech_v2_mmi regulator_vibrator_mmi leds-indicator-pwm audio_snd_soc_aw882xx aw9610x
 
+on boot
+    # Sensors
+    chown system system /sys/class/touchscreen/primary/double_tap_enabled
+    chown system system /sys/class/touchscreen/primary/double_tap_pressed
+
 on charger
     insmod /vendor/lib/modules/cw2217b_fg_mmi.ko
     insmod /vendor/lib/modules/sm5602_fg_mmi.ko
